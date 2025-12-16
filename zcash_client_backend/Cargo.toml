@@ -59,6 +59,9 @@ bip32 = { workspace = true, optional = true }
 memuse.workspace = true
 tracing.workspace = true
 
+# - Time (wasm-safe)
+web-time.workspace = true
+
 # - Protobuf interfaces and gRPC bindings
 hex.workspace = true
 prost.workspace = true

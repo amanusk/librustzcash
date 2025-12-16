@@ -26,7 +26,7 @@ use crate::fees::orchard as orchard_fees;
 #[cfg(feature = "transparent-inputs")]
 use {
     ::transparent::keys::{NonHardenedChildIndex, TransparentKeyScope},
-    std::time::SystemTime,
+    web_time::SystemTime,
 };
 
 /// A unique identifier for a shielded transaction output

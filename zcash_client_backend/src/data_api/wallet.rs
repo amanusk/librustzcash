@@ -118,6 +118,24 @@ const PROPRIETARY_PROPOSAL_INFO: &str = "zcash_client_backend:proposal_info";
 #[cfg(feature = "pczt")]
 const PROPRIETARY_OUTPUT_INFO: &str = "zcash_client_backend:output_info";
 
+/// Get current UTC time in a wasm-compatible way
+fn now_utc() -> time::OffsetDateTime {
+    #[cfg(target_arch = "wasm32")]
+    {
+        use web_time::{SystemTime, UNIX_EPOCH};
+        let now = SystemTime::now();
+        let duration = now.duration_since(UNIX_EPOCH)
+            .expect("time should be after epoch");
+        time::OffsetDateTime::from_unix_timestamp(duration.as_secs() as i64)
+            .expect("valid timestamp")
+            .to_offset(time::UtcOffset::UTC)
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        time::OffsetDateTime::now_utc()
+    }
+}
+
 #[cfg(feature = "pczt")]
 fn serialize_target_height<S>(
     target_height: &TargetHeight,
@@ -859,7 +877,7 @@ where
     }
 
     // TODO: This should be provided by a `Clock`
-    let created = time::OffsetDateTime::now_utc();
+    let created = now_utc();
 
     // Store the transactions only after creating all of them. This avoids undesired
     // retransmissions in case a transaction is stored and the creation of a subsequent
@@ -2419,7 +2437,7 @@ where
     // We don't need the spent UTXOs to be in transaction order.
     let utxos_spent = utxos_map.into_keys().collect::<Vec<_>>();
 
-    let created = time::OffsetDateTime::now_utc();
+    let created = now_utc();
 
     let transactions = vec![SentTransaction::new(
         &transaction,

@@ -106,7 +106,7 @@ use {
     crate::wallet::TransparentAddressMetadata,
     getset::{CopyGetters, Getters},
     std::ops::Range,
-    std::time::SystemTime,
+    web_time::SystemTime,
     transparent::{
         address::TransparentAddress,
         bundle::OutPoint,
